@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-accent: #bd1316;
+    --color-ink: #000000;
+    --color-cream: #fff9e7;
+    --radius: 0.625rem;
+    --background: 0 0% 98%;
+    --foreground: 0 0% 15%;
+    --card: 0 0% 100%;
+    --popover: 0 0% 100%;
+    --primary: 0 0% 14%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 0 0% 95%;
+    --secondary-foreground: 0 0% 15%;
+    --muted: 0 0% 96%;
+    --muted-foreground: 0 0% 43%;
+    --destructive: 0 74% 47%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 87%;
+    --input: 0 0% 84%;
+    --ring: 0 0% 28%;
+    --sidebar: 0 0% 97%;
+    --sidebar-foreground: 0 0% 18%;
+    --sidebar-accent: 0 0% 90%;
+    --sidebar-border: 0 0% 86%;
+  }
+
+  /* Header fixo: âncoras das seções param abaixo dele (o nav do Menu tem offset próprio). */
+  section[id] {
+    scroll-margin-top: 120px;
+  }
+
+  body {
+    @apply bg-cream font-body text-ink antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display font-black;
+  }
+}
+
+.admin-shell {
+  --background: 0 0% 99%;
+  --sidebar: 0 0% 94%;
+  --sidebar-accent: 0 0% 87%;
+  --sidebar-border: 0 0% 84%;
+}
+
+.admin-shell button,
+.admin-shell [role="button"] {
+  font-family: "Poppins", system-ui, sans-serif;
+}
+
+@layer utilities {
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  .animate-marquee {
+    animation: marquee 30s linear infinite;
+  }
+  .animate-marquee-rev {
+    animation: marquee 30s linear infinite reverse;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .animate-marquee,
+    .animate-marquee-rev {
+      animation: none;
+    }
+  }
+}
