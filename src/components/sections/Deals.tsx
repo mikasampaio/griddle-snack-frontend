@@ -1,4 +1,4 @@
-import { ArrowRight } from "@phosphor-icons/react";
+import { ArrowRight, User } from "@phosphor-icons/react";
 import { FaStar } from "react-icons/fa";
 import { defaultSettings, useSettings } from "../../hooks/useSettings";
 import { Button } from "../ui/BrandButton";
@@ -62,8 +62,9 @@ export function Deals() {
                   {review.quote}
                 </blockquote>
                 <figcaption className="flex items-center gap-md">
-                  {/* TODO(imagem): avatar da pessoa */}
-                  <span className="h-12 w-12 shrink-0 rounded-full bg-cream/20" />
+                  <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-cream/20 text-cream">
+                    <User size={24} weight="fill" />
+                  </span>
                   <span className="font-body text-[16px] text-cream">
                     {review.name}
                   </span>

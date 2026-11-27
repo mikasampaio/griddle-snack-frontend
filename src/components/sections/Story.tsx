@@ -18,6 +18,9 @@ const stories = [story1, story2, story3, story4, story5].map((image, i) => ({
   comments: "10k comentários",
 }));
 
+// Duplicados para o loop sempre ter overflow (senão em telas largas tudo cabe e para).
+const slides = [...stories, ...stories];
+
 export function Story() {
   const [emblaRef] = useEmblaCarousel({ loop: true, align: "start" }, [
     Autoplay({ delay: 2500, stopOnInteraction: false }),
@@ -40,11 +43,11 @@ export function Story() {
       </div>
 
       <div ref={emblaRef} className="w-full overflow-hidden px-6">
-        <div className="flex gap-md">
-          {stories.map((story) => (
+        <div className="flex">
+          {slides.map((story, i) => (
             <article
-              key={story.id}
-              className="flex min-w-0 shrink-0 basis-[280px] flex-col gap-md sm:basis-[320px]"
+              key={`${story.id}-${i}`}
+              className="mr-md flex min-w-0 shrink-0 basis-[280px] flex-col gap-md sm:basis-[320px]"
             >
               <div className="relative h-[320px] overflow-hidden rounded-[28px]">
                 <img
