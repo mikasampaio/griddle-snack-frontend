@@ -1,8 +1,13 @@
-import { List } from "@phosphor-icons/react";
+import { CaretDown, List, User } from "@phosphor-icons/react";
 import { useState } from "react";
 import { FiLogOut, FiShoppingCart } from "react-icons/fi";
 import { Link } from "react-router-dom";
 import logoGriddle from "../../assets/logo-griddle.svg";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "../../components/ui/popover";
 import { useAuth } from "../../contexts/AuthContext";
 import { useCart } from "../../contexts/CartContext";
 
@@ -44,24 +49,30 @@ export function Header() {
           {!isAdmin && <CartLink count={totalItems} />}
 
           {user ? (
-            <div className="flex items-center gap-sm">
-              {isAdmin && (
+            <Popover>
+              <PopoverTrigger className="flex items-center gap-2xs rounded-xl px-2 py-1 font-display text-[18px] font-medium text-cream outline-none hover:bg-cream/10 focus-visible:ring-2 focus-visible:ring-cream">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-cream/20">
+                  <User size={18} weight="fill" />
+                </span>
+                {user.name.split(" ")[0]}
+                <CaretDown size={14} />
+              </PopoverTrigger>
+              <PopoverContent align="end" className="w-52 p-1">
                 <Link
-                  to="/admin/pedidos"
-                  className="rounded-xl border border-cream/50 px-5 py-2 font-display text-[16px] font-medium text-cream transition-colors hover:bg-cream/10"
+                  to={isAdmin ? "/admin/pedidos" : "/meus-pedidos"}
+                  className="flex h-10 w-full items-center rounded-md px-3 font-body text-sm text-foreground hover:bg-secondary"
                 >
-                  Painel
+                  {isAdmin ? "Painel" : "Meus pedidos"}
                 </Link>
-              )}
-              <button
-                type="button"
-                onClick={signOut}
-                className="flex items-center gap-2xs font-display text-[18px] font-medium text-cream/80 transition-colors hover:text-cream"
-              >
-                <FiLogOut size={18} />
-                Sair
-              </button>
-            </div>
+                <button
+                  type="button"
+                  onClick={signOut}
+                  className="flex h-10 w-full items-center gap-2 rounded-md px-3 font-body text-sm text-foreground hover:bg-secondary"
+                >
+                  <FiLogOut size={16} /> Sair
+                </button>
+              </PopoverContent>
+            </Popover>
           ) : (
             <Link
               to="/login"
@@ -71,7 +82,7 @@ export function Header() {
             </Link>
           )}
 
-          {!isAdmin && (
+          {!user && (
             <a
               href="#menu"
               className="rounded-xl bg-ink px-[30px] py-3 font-display text-[20px] font-medium text-cream transition-colors hover:bg-ink/90"
@@ -109,13 +120,21 @@ export function Header() {
           ))}
           {user ? (
             <>
-              {isAdmin && (
+              {isAdmin ? (
                 <Link
                   to="/admin/pedidos"
                   onClick={() => setOpen(false)}
                   className="font-display text-[18px] font-medium text-cream/90 hover:text-cream"
                 >
                   Painel
+                </Link>
+              ) : (
+                <Link
+                  to="/meus-pedidos"
+                  onClick={() => setOpen(false)}
+                  className="font-display text-[18px] font-medium text-cream/90 hover:text-cream"
+                >
+                  Meus pedidos
                 </Link>
               )}
               <button
@@ -139,7 +158,7 @@ export function Header() {
               Entrar
             </Link>
           )}
-          {!isAdmin && (
+          {!user && (
             // biome-ignore lint/a11y/useValidAnchor: in-page hash navigation that also closes the mobile menu
             <a
               href="#menu"

@@ -1,14 +1,19 @@
-import { FiShoppingCart } from "react-icons/fi";
+import { CaretDown, User } from "@phosphor-icons/react";
+import { FiLogOut, FiShoppingCart } from "react-icons/fi";
 import { Link } from "react-router-dom";
 import logoGriddle from "../../assets/logo-griddle.svg";
 import { useAuth } from "../../contexts/AuthContext";
 import { useCart } from "../../contexts/CartContext";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "../ui/popover";
 
 // Topo simples para páginas internas (cart, produtos) — sem navegação por âncora.
 export function Navbar() {
   const { user, isAdmin, signOut } = useAuth();
   const { totalItems } = useCart();
-  const firstName = user?.name.split(" ")[0];
 
   return (
     <header className="sticky top-0 z-50 bg-accent">
@@ -19,19 +24,17 @@ export function Navbar() {
 
         <nav className="flex items-center gap-md">
           <Link
+            to="/"
+            className="hidden font-display text-[18px] font-medium text-cream/90 hover:text-cream sm:block"
+          >
+            Página inicial
+          </Link>
+          <Link
             to="/produtos"
             className="font-display text-[18px] font-medium text-cream/90 hover:text-cream"
           >
             Cardápio
           </Link>
-          {isAdmin && (
-            <Link
-              to="/admin/pedidos"
-              className="font-display text-[18px] font-medium text-cream/90 hover:text-cream"
-            >
-              Painel
-            </Link>
-          )}
           <Link
             to="/carrinho"
             aria-label={`Carrinho com ${totalItems} itens`}
@@ -45,13 +48,36 @@ export function Navbar() {
             )}
           </Link>
           {user ? (
-            <button
-              type="button"
-              onClick={signOut}
-              className="font-display text-[18px] font-medium text-cream/90 hover:text-cream"
-            >
-              Sair ({firstName})
-            </button>
+            <Popover>
+              <PopoverTrigger className="flex items-center gap-2xs rounded-xl px-2 py-1 font-display text-[18px] font-medium text-cream outline-none hover:bg-cream/10 focus-visible:ring-2 focus-visible:ring-cream">
+                <span className="flex h-8 w-8 items-center justify-center rounded-full bg-cream/20">
+                  <User size={18} weight="fill" />
+                </span>
+                {user.name.split(" ")[0]}
+                <CaretDown size={14} />
+              </PopoverTrigger>
+              <PopoverContent align="end" className="w-52 p-1">
+                <Link
+                  to="/"
+                  className="flex h-10 w-full items-center rounded-md px-3 font-body text-sm text-foreground hover:bg-secondary"
+                >
+                  Página inicial
+                </Link>
+                <Link
+                  to={isAdmin ? "/admin/pedidos" : "/meus-pedidos"}
+                  className="flex h-10 w-full items-center rounded-md px-3 font-body text-sm text-foreground hover:bg-secondary"
+                >
+                  {isAdmin ? "Painel" : "Meus pedidos"}
+                </Link>
+                <button
+                  type="button"
+                  onClick={signOut}
+                  className="flex h-10 w-full items-center gap-2 rounded-md px-3 font-body text-sm text-foreground hover:bg-secondary"
+                >
+                  <FiLogOut size={16} /> Sair
+                </button>
+              </PopoverContent>
+            </Popover>
           ) : (
             <Link
               to="/login"

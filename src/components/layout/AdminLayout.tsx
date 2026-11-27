@@ -250,10 +250,10 @@ function AdminLayoutContent() {
                   {user ? initials(user.name) : "?"}
                 </span>
                 <div className="hidden leading-tight sm:block">
-                  <p className="font-body text-[13px] font-medium text-ink">
+                  <p className="font-body text-left text-[13px] font-medium text-ink">
                     {user?.name ?? "Convidado"}
                   </p>
-                  <p className="font-body text-[11px] text-ink/40">
+                  <p className="font-body text-left text-[11px] text-ink/40">
                     {user?.admin ? "Administrador" : "Usuário"}
                   </p>
                 </div>
