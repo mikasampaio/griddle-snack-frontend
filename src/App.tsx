@@ -1,6 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { AdminLayout } from "./components/layout/AdminLayout";
-import { RequireAdmin } from "./components/routing/guards";
+import { RequireAdmin, RequireAuth } from "./components/routing/guards";
 import AdminCategories from "./pages/Admin/Categories";
 import AdminOrders from "./pages/Admin/Orders";
 import AdminPages from "./pages/Admin/Pages";
@@ -8,9 +8,12 @@ import ProductEditor from "./pages/Admin/ProductEditor";
 import AdminProducts from "./pages/Admin/Products";
 import AdminSettings from "./pages/Admin/Settings";
 import Cart from "./pages/Cart";
+import Checkout from "./pages/Checkout";
 import Home from "./pages/Home";
 import LegalPage from "./pages/LegalPage";
 import Login from "./pages/Login";
+import MyOrders from "./pages/MyOrders";
+import OrderTracking from "./pages/OrderTracking";
 import ProductDetail from "./pages/ProductDetail";
 import Products from "./pages/Products";
 import Register from "./pages/Register";
@@ -26,6 +29,16 @@ export default function App() {
         <Route path="/produtos" element={<Products />} />
         <Route path="/produto/:id" element={<ProductDetail />} />
         <Route path="/carrinho" element={<Cart />} />
+        <Route path="/checkout" element={<Checkout />} />
+        <Route path="/pedido/:id" element={<OrderTracking />} />
+        <Route
+          path="/meus-pedidos"
+          element={
+            <RequireAuth>
+              <MyOrders />
+            </RequireAuth>
+          }
+        />
         <Route path="/cart" element={<Navigate to="/carrinho" replace />} />
         <Route path="/pagina/:slug" element={<LegalPage />} />
 

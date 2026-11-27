@@ -612,6 +612,12 @@ function CardBody({
         ))}
       </ul>
 
+      {order.customer?.paymentMethod && (
+        <span className="w-fit rounded-full bg-neutral-100 px-2xs py-3xs font-body text-[12px] font-medium text-ink/60">
+          {order.customer.paymentMethod}
+        </span>
+      )}
+
       <div className="flex items-center justify-between border-t border-neutral-100 pt-xs">
         <span className="flex items-center gap-3xs font-body text-[12px] text-ink/40">
           <Clock size={14} /> {timeOf(order.createdAt)}
@@ -1146,13 +1152,38 @@ function OrderDrawer({
           {/* Cliente */}
           <Section icon={<User size={16} />} title="Cliente">
             <p className="font-body text-[14px] text-ink">{order.user.name}</p>
+            {order.customer?.email && (
+              <p className="font-body text-[13px] text-ink/50">
+                {order.customer.email}
+              </p>
+            )}
+            {order.customer?.phone && (
+              <p className="font-body text-[13px] text-ink/50">
+                {order.customer.phone}
+              </p>
+            )}
           </Section>
 
-          {/* Entrega — backend ainda não guarda endereço/contato */}
+          {/* Entrega */}
           <Section icon={<MapPin size={16} />} title="Entrega">
-            <p className="font-body text-[14px] text-ink/40">
-              Endereço e contato não cadastrados neste pedido.
-            </p>
+            {order.customer?.address ? (
+              <>
+                <p className="font-body text-[14px] text-ink">
+                  {order.customer.address}
+                </p>
+                {order.customer.paymentMethod && (
+                  <p className="font-body text-[13px] text-ink/50">
+                    Pagamento: {order.customer.paymentMethod}
+                    {order.customer.changeFor != null &&
+                      ` · troco para ${formatCurrency(order.customer.changeFor)}`}
+                  </p>
+                )}
+              </>
+            ) : (
+              <p className="font-body text-[14px] text-ink/40">
+                Endereço e contato não cadastrados neste pedido.
+              </p>
+            )}
           </Section>
 
           {/* Itens */}
