@@ -3,6 +3,7 @@ import { ImageSquare, Plus, Trash, UploadSimple } from "@phosphor-icons/react";
 import { type DragEvent, useEffect, useState } from "react";
 import { Controller, useFieldArray, useForm } from "react-hook-form";
 import { z } from "zod";
+import { CurrencyInput } from "../../../components/ui/CurrencyInput";
 import { AdminInput } from "../../../components/ui/LabeledInput";
 import { Button } from "../../../components/ui/button";
 import { Input } from "../../../components/ui/input";
@@ -21,13 +22,10 @@ const schema = z
   .object({
     name: z.string().trim().min(1, "Informe o nome do produto."),
     category_id: z.number().int().positive("Selecione uma categoria."),
-    price: z
-      .number()
-      .int("Informe um valor inteiro.")
-      .positive("Informe um preço maior que zero."),
+    price: z.number().positive("Informe um preço maior que zero."),
     offer: z.boolean(),
     discount_type: z.enum(["percentage", "value", ""]).catch(""),
-    discount_value: z.number().int().nonnegative().catch(0),
+    discount_value: z.number().nonnegative().catch(0),
     discount_expires_at: z.string(),
     description: z.string(),
     ingredients: z.array(
@@ -251,12 +249,9 @@ export default function ProductForm({ product, onSuccess, onCancel }: Props) {
                 )}
               </div>
               <div className="sm:col-span-2">
-                <AdminInput
+                <CurrencyInput
                   label="Preço (R$)"
-                  type="number"
                   min="0.01"
-                  step="0.01"
-                  placeholder="0"
                   error={errors.price?.message}
                   {...register("price", { valueAsNumber: true })}
                 />
@@ -318,12 +313,9 @@ export default function ProductForm({ product, onSuccess, onCancel }: Props) {
                       </p>
                     )}
                   </div>
-                  <AdminInput
+                  <CurrencyInput
                     label="Valor do desconto"
-                    type="number"
-                    min="1"
-                    step="1"
-                    placeholder="0"
+                    min="0.01"
                     error={errors.discount_value?.message}
                     {...register("discount_value", { valueAsNumber: true })}
                   />
