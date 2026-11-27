@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { useToast } from "../../contexts/ToastContext";
 import type { Product } from "../../hooks/useCatalog";
 import { formatCurrency } from "../../utils/formatCurrency";
 
@@ -8,6 +9,7 @@ type Props = {
 };
 
 export function ProductCard({ product, onOrder }: Props) {
+  const toast = useToast();
   return (
     <div className="relative flex w-full max-w-[400px] flex-col rounded-[28px] border border-ink/5 bg-cream p-[20px] sm:p-[30px]">
       <Link
@@ -28,6 +30,12 @@ export function ProductCard({ product, onOrder }: Props) {
         {product.name}
       </h3>
 
+      {product.description && (
+        <p className="mt-2xs line-clamp-2 font-body text-[14px] leading-[1.4] text-ink/60">
+          {product.description}
+        </p>
+      )}
+
       <div className="mt-auto flex items-center justify-between gap-sm pt-md">
         <span className="flex flex-col leading-none">
           {product.priceFinal < product.price && (
@@ -41,8 +49,11 @@ export function ProductCard({ product, onOrder }: Props) {
         </span>
         <button
           type="button"
-          onClick={() => onOrder?.(product)}
-          className="relative z-20 shrink-0 whitespace-nowrap rounded-xl bg-ink px-[18px] py-3 font-display text-[15px] font-medium text-cream transition-colors hover:bg-ink/90 sm:px-[24px] sm:text-[18px]"
+          onClick={() => {
+            onOrder?.(product);
+            toast("success", `${product.name} no carrinho!`);
+          }}
+          className="relative z-20 flex h-12 w-[140px] shrink-0 items-center justify-center whitespace-nowrap rounded-xl bg-ink font-display text-[16px] font-medium text-cream transition-colors hover:bg-ink/90"
         >
           pedir agora
         </button>

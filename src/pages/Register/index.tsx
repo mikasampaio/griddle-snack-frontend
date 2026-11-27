@@ -4,18 +4,25 @@ import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
 import { AuthLayout } from "../../components/layout/AuthLayout";
 import { Input } from "../../components/ui/LabeledInput";
+import { PasswordInput } from "../../components/ui/PasswordInput";
+import { useToast } from "../../contexts/ToastContext";
 import { useRegister } from "../../hooks/useAuth";
 import { type RegisterForm, registerSchema } from "../../schemas/auth";
 
+// Mensagem vinda da API; cai no texto genérico quando não houver.
 function errorMessage(error: unknown): string {
-  if (axios.isAxiosError(error) && error.response?.status === 409) {
-    return "E-mail já cadastrado.";
+  if (axios.isAxiosError(error)) {
+    if (error.response?.status === 409) return "E-mail já cadastrado.";
+    const apiError = error.response?.data?.error;
+    if (Array.isArray(apiError)) return apiError.join(" ");
+    if (typeof apiError === "string") return apiError;
   }
   return "Não foi possível criar a conta. Tente novamente.";
 }
 
 export default function Register() {
   const navigate = useNavigate();
+  const toast = useToast();
   const createAccount = useRegister();
   const {
     register,
@@ -25,7 +32,11 @@ export default function Register() {
 
   const onSubmit = (data: RegisterForm) =>
     createAccount.mutate(data, {
-      onSuccess: () => navigate("/login", { replace: true }),
+      onSuccess: () => {
+        toast("success", "Conta criada com sucesso! Faça login para entrar.");
+        navigate("/login", { replace: true });
+      },
+      onError: (error) => toast("error", errorMessage(error)),
     });
 
   return (
@@ -51,28 +62,20 @@ export default function Register() {
           error={errors.email?.message}
           {...register("email")}
         />
-        <Input
+        <PasswordInput
           label="Senha"
-          type="password"
           placeholder="Mínimo 6 caracteres"
           autoComplete="new-password"
           error={errors.password?.message}
           {...register("password")}
         />
-        <Input
+        <PasswordInput
           label="Confirmar senha"
-          type="password"
           placeholder="Repita a senha"
           autoComplete="new-password"
           error={errors.confirmPassword?.message}
           {...register("confirmPassword")}
         />
-
-        {createAccount.isError && (
-          <p className="rounded-xl bg-accent/10 px-4 py-3 font-body text-[14px] text-accent">
-            {errorMessage(createAccount.error)}
-          </p>
-        )}
 
         <button
           type="submit"

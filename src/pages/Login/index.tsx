@@ -3,13 +3,16 @@ import { useForm } from "react-hook-form";
 import { Link, useNavigate } from "react-router-dom";
 import { AuthLayout } from "../../components/layout/AuthLayout";
 import { Input } from "../../components/ui/LabeledInput";
+import { PasswordInput } from "../../components/ui/PasswordInput";
 import { useAuth } from "../../contexts/AuthContext";
+import { useToast } from "../../contexts/ToastContext";
 import { useLogin } from "../../hooks/useAuth";
 import { type LoginForm, loginSchema } from "../../schemas/auth";
 
 export default function Login() {
   const navigate = useNavigate();
   const { signIn } = useAuth();
+  const toast = useToast();
   const login = useLogin();
   const {
     register,
@@ -21,6 +24,7 @@ export default function Login() {
     login.mutate(data, {
       onSuccess: (user) => {
         signIn(user);
+        toast("success", `Bem-vindo(a), ${user.name}!`);
         navigate(user.admin ? "/admin/pedidos" : "/", { replace: true });
       },
     });
@@ -40,9 +44,8 @@ export default function Login() {
           error={errors.email?.message}
           {...register("email")}
         />
-        <Input
+        <PasswordInput
           label="Senha"
-          type="password"
           placeholder="Sua senha"
           autoComplete="current-password"
           error={errors.password?.message}
