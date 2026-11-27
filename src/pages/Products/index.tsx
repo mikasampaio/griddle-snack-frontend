@@ -27,7 +27,7 @@ export default function Products() {
   }, [products.data, active]);
 
   return (
-    <div className="min-h-screen bg-cream">
+    <div className="min-h-screen bg-[#FFFFF7]">
       <Navbar />
       <main className="mx-auto flex max-w-container flex-col gap-xl px-6 py-2xl">
         <h1 className="font-display text-heading-m font-black text-ink">
