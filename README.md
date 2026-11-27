@@ -1,10 +1,9 @@
-# 🍔 CodeBurger — Frontend
+# 🍔 Griddle Snack — Frontend
 
 Aplicação web de uma hamburgueria: **landing page**, **cardápio**, **carrinho**, **checkout em etapas** (com ou sem conta), **acompanhamento de pedido em tempo real** e um **painel administrativo** completo.
 
-Construída como SPA em **React + TypeScript**, consumindo a [CodeBurger API](../codeburger-api).
+Construída como SPA em **React + TypeScript**, consumindo a [Griddle Snack API](../codeburger-api).
 
-> A identidade visual da loja no app é **“Griddle Snack”**; o projeto/repositório chama-se CodeBurger.
 
 ---
 
@@ -51,7 +50,7 @@ Construída como SPA em **React + TypeScript**, consumindo a [CodeBurger API](..
 
 ### Pré-requisitos
 - Node.js 18+
-- A [CodeBurger API](../codeburger-api) rodando (padrão em `http://localhost:3001`).
+- A [Griddle Snack API](../codeburger-api) rodando (padrão em `http://localhost:3001`).
 
 ### Instalação
 ```bash
@@ -101,4 +100,4 @@ src/
 ---
 
 ## 🔗 Projetos relacionados
-- [CodeBurger API](../codeburger-api) — backend (Node + Express + PostgreSQL + MongoDB).
+- [Griddle Snack API](../codeburger-api) — backend (Node + Express + PostgreSQL + MongoDB).
